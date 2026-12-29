@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IUCN Red List x GBIF: Occurrence Spesies Indonesia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<style>
+:root{--bg:#f4f8ff;--ink:#1e293b;--mute:#64748b;--line:#e5ecf6;--track:#eaf0f9;--bar:#eaf0f9;--acc:#2563eb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+@keyframes fade-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{to{background-position:-200% 0}}
+header{background:linear-gradient(120deg,#dbeafe 0%,#d9f5ef 55%,#fff1cf 100%);border-bottom:1px solid var(--line)}
+.hero{max-width:none;margin:0;padding:22px 16px 38px}
+.eyebrow{display:inline-block;background:#fff;color:var(--acc);font-size:12px;font-weight:700;letter-spacing:.04em;padding:4px 12px;border-radius:99px;box-shadow:0 1px 3px rgba(30,64,120,.12)}
+h1{margin:10px 0 6px;font-size:clamp(23px,3vw,32px);line-height:1.2;font-weight:800;letter-spacing:-.02em}
+header p{margin:0;color:#334155;max-width:820px;line-height:1.65}
+main,footer{max-width:none;margin:0;padding:0}
+main{position:relative}
+h2{margin:0 0 4px;font-size:15.5px;font-weight:700}
+.sub{margin:0 0 12px;color:var(--mute);font-size:12px;line-height:1.45}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(30,64,120,.04),0 10px 28px rgba(30,64,120,.07);animation:fade-up .38s ease-out both;transition:box-shadow .2s ease,border-color .2s ease}
+.card:hover{border-color:#d3e2f6;box-shadow:0 3px 8px rgba(30,64,120,.06),0 14px 32px rgba(30,64,120,.09)}
+.stats>.card:nth-child(2),.grid>.card:nth-child(2){animation-delay:45ms}
+.stats>.card:nth-child(3),.grid>.card:nth-child(3){animation-delay:90ms}
+.stats>.card:nth-child(4){animation-delay:135ms}
+.stats>.card:nth-child(5){animation-delay:180ms}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 16px 12px}
+.stat{position:relative;padding:18px 18px 18px 84px;min-height:96px;display:flex;flex-direction:column;justify-content:center}
+.stat::before{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:15px;background:var(--t);display:flex;align-items:center;justify-content:center;font-size:23px}
+.stat:nth-child(1){--c:#2563eb;--t:#dbeafe}.stat:nth-child(1)::before{content:"\1F43E"}
+.stat:nth-child(2){--c:#0d9488;--t:#ccfbf1}.stat:nth-child(2)::before{content:"\1F517"}
+.stat:nth-child(3){--c:#7c3aed;--t:#ede9fe}.stat:nth-child(3)::before{content:"\1F4CD"}
+.stat:nth-child(4){--c:#db2777;--t:#fce7f3}.stat:nth-child(4)::before{content:"\1F9EC"}
+.stat:nth-child(5){--c:#ea580c;--t:#ffedd5}.stat:nth-child(5)::before{content:"\1F9EA"}
+.stat b{font-size:28px;line-height:1.1;font-weight:800;color:var(--c)}
+.stat span{color:var(--mute);font-size:12px;margin-top:4px;line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 16px 12px}
+.grid>.card{min-width:0}
+.bar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(24px,2.4fr) minmax(58px,.7fr);gap:8px;align-items:center;margin:9px 0;font-size:11.5px;line-height:1.35}
+.bar i{display:block;height:14px;background:var(--track);border-radius:99px;overflow:hidden}
+.bar u{display:block;height:100%;border-radius:99px;text-decoration:none;transition:width .45s ease}
+.bar .v{text-align:right;color:var(--mute);font-weight:600;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input,select,button{font:inherit;color:var(--ink);background:#fff;border:1px solid #d5e0ef;border-radius:9px;padding:7px 10px;height:36px;transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease}
+button:not(:disabled){cursor:pointer}
+button:not(:disabled):hover{border-color:#9bbcf1;box-shadow:0 2px 7px rgba(37,99,235,.12);transform:translateY(-1px)}
+button:not(:disabled):active{transform:translateY(0)}
+input[type=search]{flex:1;min-width:220px}
+:focus-visible{outline:3px solid #bfdbfe;outline-offset:0;border-color:var(--acc)}
+#more{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+#more:disabled{opacity:.6}
+.cols{display:grid;grid-template-columns:minmax(140px,2.4fr) 86px 88px 88px 58px 54px;gap:8px;align-items:center;padding:0 10px}
+.th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);background:#f1f6fd;border-radius:10px;padding-top:10px;padding-bottom:10px}
+.th button{all:unset;cursor:pointer;font-weight:700}
+.th button:hover{color:var(--acc)}
+.vs{height:460px;overflow:auto;position:relative;margin-top:4px}
+.rows{position:absolute;left:0;right:0}
+.row{height:54px;border-bottom:1px solid #eef3fa;font-size:14px;cursor:pointer}
+.row{transition:background-color .14s ease}
+.row:hover{background:#f1f7ff}
+.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;min-width:36px;text-align:center;border-radius:99px;font-size:11.5px;font-weight:700;padding:2px 10px}
+.meta{color:var(--mute);font-size:13px;margin-top:8px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mh h2{margin:0;font-size:18px}
+#map{height:560px;border-radius:14px;margin-top:12px;border:1px solid var(--line);z-index:0;animation:fade-up .35s ease-out both}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;color:var(--mute);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#94a3b8;border:1px solid rgba(0,0,0,.35)}
+.dot.p{width:16px;height:16px;border:2.5px solid #1e293b}
+.dot.s{background:#7c3aed;border:1.5px solid #fff;box-shadow:0 0 0 1px #7c3aed}
+.err{background:#fff7e6;border:1px solid #fcd34d;border-radius:14px;padding:16px;margin:18px 0}
+.loading-state{display:grid;grid-template-columns:16px 1fr;align-items:center;gap:10px;color:var(--mute);min-height:54px}
+.loading-state:before,#mstat[data-loading="true"]:before{content:"";width:16px;height:16px;flex:none;border:2px solid #dbeafe;border-top-color:var(--acc);border-radius:50%;animation:spin .75s linear infinite}
+.loading-skeleton{grid-column:2;display:grid;gap:6px}
+.loading-skeleton i{display:block;height:7px;border-radius:99px;background:linear-gradient(90deg,#eef3fa 25%,#f8faff 45%,#eef3fa 65%);background-size:200% 100%;animation:shimmer 1.5s ease-in-out infinite}
+.loading-skeleton i:nth-child(2){width:78%}
+.loading-skeleton i:nth-child(3){width:54%}
+.chip,.mb,.sw,.cb-btn{transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease}
+.chip:hover,.mb:hover,.sw:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(37,99,235,.12)}
+#mstat{display:flex;align-items:center;gap:8px}
+#more.is-loading:before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-2px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .75s linear infinite}
+.leaflet-marker-icon,.leaflet-interactive{transition:filter .15s ease}
+.leaflet-interactive:hover{filter:brightness(1.12)}
+code{background:#eaf0f9;padding:2px 6px;border-radius:6px}
+.leaflet-popup-content{margin:0;color:#1e293b;width:240px!important}
+.leaflet-popup-content-wrapper{padding:0;overflow:hidden;border-radius:14px}
+.pc img{display:block;width:100%;height:170px;object-fit:cover;background:#dbe6f3}
+.nophoto{height:90px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;background:#eef3fa;color:#64748b;font-size:13px}
+.pb{padding:12px 14px 14px;font-size:13px;line-height:1.5}
+.pb b{font-size:15px}.pb .badge{margin-left:6px}.pb .mu,.pb small{color:#64748b;display:block}
+.pb a{color:#2563eb;font-weight:700}
+footer{padding-top:20px;padding-bottom:36px;color:var(--mute);font-size:13px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(90px,1.1fr) minmax(24px,2.4fr) minmax(58px,.7fr)}.card{padding:14px}.stats{margin-right:12px;margin-left:12px}.grid{margin-right:12px;margin-left:12px}.map-list-layout{margin-right:12px;margin-left:12px}.map-list-layout>#mapcard,.map-list-layout>.species-card{height:auto}}
+.btns{display:flex;gap:8px}
+.ramp{display:inline-block;width:90px;height:10px;border-radius:99px;background:linear-gradient(90deg,hsl(55 95% 50%),hsl(28 95% 50%),hsl(0 95% 50%))}
+#yr svg{width:100%;height:auto;display:block}
+#yr g.b:hover rect.bar{fill:#f59e0b}
+.row a{color:#2563eb;font-weight:600;text-decoration:none}.row a:hover{text-decoration:underline}
+.row .z{color:#94a3b8}
+.row .sq{color:#7c3aed;font-weight:700}
+.row .sqc{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.bar>span:first-child{min-width:0;overflow-wrap:anywhere}
+.yrctl{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.yrctl label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--mute)}
+.yrctl input{width:120px}
+.map-list-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;margin:0 16px 12px}
+.map-list-layout>#mapcard,.map-list-layout>.species-card{min-width:0;height:100%;display:flex;flex-direction:column}
+.map-list-layout>#mapcard{margin-bottom:0!important}
+.map-list-layout>#mapcard #map{flex:1}
+.map-list-layout>.species-card .species-table{flex:1}
+.species-table{max-width:100%;overflow-x:auto}
+.species-table-inner{min-width:0}
+@media(max-width:1100px){.map-list-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+.hero{padding:18px 12px 38px}
+header p{font-size:13px}
+.stats{gap:12px;margin:-26px 0 14px}
+.stat{padding:14px 14px 14px 70px;min-height:78px}.stat::before{left:14px;width:42px;height:42px;font-size:20px}.stat b{font-size:24px}
+.tools select,.tools input[type=search]{flex:1 1 100%;min-width:0}
+.yrctl label{flex:1}.yrctl input{width:100%}.yrctl button{flex:1 1 100%}
+#map{height:400px;flex:none}.vs{height:420px}.row{font-size:13px}
+.btns{width:100%}.btns button{flex:1}.legend{gap:8px 14px}
+}
+.sw{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid #d5e0ef;border-radius:10px;background:#fff;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.sw input{width:16px;height:16px;padding:0;accent-color:#2563eb}
+.sw input:disabled{cursor:not-allowed}
+footer{border-top:1px solid var(--line);margin-top:12px;padding:16px}
+footer b{color:var(--ink)}footer p{margin:6px 0}footer a{color:var(--acc);word-break:break-all}footer small{display:block;margin-top:8px}
+@media(max-width:700px){.sw{flex:1;justify-content:center}}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+.stats{margin:0 16px 12px}
+.filters{position:relative;z-index:20;margin:0 16px 12px;padding:16px}
+.fh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.fh h2{margin:0}.fh .meta{margin:0;flex:1;min-width:160px}
+.fh button:disabled{opacity:.5;cursor:default}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 12px}
+.fgrid label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--mute);min-width:0}
+.fgrid select,.fgrid input{width:100%;font-weight:400;font-size:14px;text-overflow:ellipsis}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.fl{font-size:12px;font-weight:600;color:var(--mute);margin-right:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:99px;border:1px solid #d5e0ef;background:#fff;cursor:pointer;font-size:13px;font-weight:700}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c);border:1px solid rgba(0,0,0,.25)}
+.chip small{color:var(--mute);font-weight:500;font-size:12px}
+.chip.on{background:#eaf2ff;border-color:var(--acc);box-shadow:0 0 0 2px #bfdbfe}
+@media(max-width:700px){.filters{margin:0 12px 12px;padding:12px}.stats{margin:0 12px 12px}.fgrid{grid-template-columns:1fr 1fr}}
+.cb{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0}
+.cl{font-size:12px;font-weight:600;color:var(--mute)}
+.cb-btn{width:100%;text-align:left;font-weight:400;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:30px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%2364748b' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center}
+.cb.on .cb-btn{border-color:var(--acc);background-color:#eaf2ff;font-weight:600}
+.cb-pop{position:absolute;z-index:1000;top:calc(100% + 4px);left:0;min-width:max(100%,260px);max-width:92vw;background:#fff;border:1px solid #d5e0ef;border-radius:12px;box-shadow:0 12px 32px rgba(30,64,120,.18);padding:8px}
+.cb-q{width:100%;margin-bottom:6px;height:36px}
+.cb-list{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}
+.cb-list li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px}
+.cb-list li:hover{background:#f1f7ff}
+.cb-list li.sel{background:#eaf2ff;font-weight:700}
+.cb-list li small{color:var(--mute);font-weight:500;flex:none}
+.cb-list li.none{color:var(--mute);cursor:default}
+.row{cursor:default}
+.mbs{display:flex;gap:6px;align-items:center}
+.mb{height:24px;padding:0 9px;font:inherit;font-size:12px;font-weight:700;border-radius:8px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;cursor:pointer;white-space:nowrap}
+.mb[aria-pressed="true"]{background:#2563eb;border-color:#1d4ed8;color:#fff}
+.mb[aria-pressed="true"]::before{content:"✓ ";font-weight:800}
+.mb2{border-color:#ddd6fe;background:#f5f3ff;color:#6d28d9}
+.mb2[aria-pressed="true"]{background:#7c3aed;border-color:#6d28d9;color:#fff}
+.mb:hover{filter:brightness(.96)}
+@media(max-width:700px){.mb{padding:0 6px;font-size:11px}.mbs{gap:4px}}
+.hs{display:flex;gap:12px;min-width:0;overflow:hidden}
+.sp{display:flex;flex-direction:column;justify-content:center;line-height:1.25;min-width:0}
+.sp em{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.sp small{color:var(--mute);font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
+.row .tgs{display:flex;justify-content:flex-end;overflow:visible}
+.tg{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;width:100%;max-width:88px;padding:4px 8px;border:1px solid #dbe5f3;border-radius:8px;background:#fff;cursor:pointer;font-size:13px;font-variant-numeric:tabular-nums;transition:background-color .15s ease,border-color .15s ease}
+.tg:hover{border-color:#93b4ea;background:#f5f9ff}
+.tg input{width:16px;height:16px;padding:0;margin:0;accent-color:#2563eb;cursor:pointer;flex:none}
+.tg b{font-weight:700;color:var(--ink)}
+.tg.on{background:#eaf2ff;border-color:#2563eb}
+.tg.q input{accent-color:#7c3aed}.tg.q b{color:#7c3aed}
+.tg.q.on{background:#f3edff;border-color:#7c3aed}
+.tg.off{background:#f8fafc;border-style:dashed;cursor:not-allowed}
+.tg.off b{color:#94a3b8;font-weight:500}.tg.off input{cursor:not-allowed}
+@media(max-width:700px){.cols{grid-template-columns:minmax(90px,1.6fr) 78px 72px 72px 50px 50px}.cols>:nth-child(5){display:none}.tg{padding:3px 6px;font-size:12px}}
+/* Profil spesies: muncul sebagai dialog saat nama di daftar diklik */
+.row .sp{cursor:pointer}
+.row .sp:hover em{text-decoration:underline dotted;text-underline-offset:2px}
+.spm{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .16s ease}
+.spm.open{opacity:1}
+.spm[hidden]{display:none}
+.spm-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.48);backdrop-filter:blur(2px);opacity:0;transition:opacity .16s ease}
+.spm.open .spm-backdrop{opacity:1}
+.spm-dialog{position:relative;z-index:1;width:min(900px,100%);height:min(540px,calc(100vh - 36px));display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 70px rgba(15,23,42,.28);padding:20px 22px 22px;opacity:0;transform:translateY(5px);transition:opacity .16s ease,transform .16s ease}
+.spm.open .spm-dialog{opacity:1;transform:none}
+#spm-body{display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto;scrollbar-gutter:stable;padding-right:2px}
+.spm-x{position:absolute;top:12px;right:12px;width:34px;height:34px;padding:0;border-radius:99px;font-size:21px;line-height:1;color:var(--mute);background:#f1f6fd;border-color:transparent}
+.spm-x:hover{background:#e2eaf6;color:var(--ink)}
+.spm-head{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding-right:42px}
+.spm-title{margin:0;font-size:21px;font-weight:800;line-height:1.25}
+.spm-title em{font-style:italic}
+.spm-head .rank{font-size:13px;font-weight:700}
+.spm-rename{color:var(--mute);font-size:12px;font-weight:500}
+.spm-sub{flex-basis:100%;color:var(--mute);font-size:12.5px;line-height:1.45}
+.spm-sub a{color:var(--acc);font-weight:700;text-decoration:none}
+.spm-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.spm-act{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;font-size:12.5px;font-weight:700;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8}
+.spm-act.seq{border-color:#ddd6fe;background:#f5f3ff;color:#6d28d9}
+.spm-act:hover{filter:brightness(.97);border-color:#93b4ea;box-shadow:0 2px 8px rgba(37,99,235,.12)}
+.spm-act.seq:hover{border-color:#a78bfa;box-shadow:0 2px 8px rgba(124,58,237,.12)}
+.spm-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:14px;margin-top:14px}
+.spm-block{background:#f8fbff;border:1px solid var(--line);border-radius:13px;padding:12px 14px;min-width:0}
+.spm-block h3{margin:0 0 9px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.spm-note{color:var(--mute);font-size:12px;margin-top:8px;line-height:1.45}
+.spm-relbar{display:flex;flex-wrap:wrap;gap:6px}
+.spm-rel{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 8px 0 10px;border-radius:9px;border:1px solid #dbe5f3;background:#fff;font-size:11.5px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.spm-rel:hover{border-color:#93b4ea;background:#f8fbff}
+.spm-rel.on{border-color:var(--acc);background:#eaf2ff;color:var(--ink);box-shadow:0 0 0 2px #bfdbfe}
+.spm-rel .badge{min-width:0;padding:1px 7px;font-size:10.5px}
+.spm-relpanel{margin-top:8px;padding:10px 11px;border:1px solid #e5ecf6;border-radius:10px;background:#fff;min-height:64px}
+.spm-relpanel[hidden]{display:none}
+.spm-relhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.spm-relhead b{font-size:13px}
+.spm-relpanel small{display:block;margin-top:4px;color:var(--mute);font-size:12px;line-height:1.45}
+.spm-change{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:1px 7px;white-space:nowrap}
+.spm-change.worse{background:#fee2e2;color:#b91c1c}
+.spm-change.better{background:#dcfce7;color:#15803d}
+.spm-change.neutral{background:#e0e7ff;color:#3730a3}
+.spm-change.same{background:#f1f5f9;color:#64748b}
+.spm-chart{background:#fff;border:1px solid #e5ecf6;border-radius:10px;padding:6px 6px 2px}
+.spm-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.spm-chart rect.hot,.spm-chart rect:hover{fill:#1d4ed8}
+.spm-readout{min-height:18px;margin:6px 2px 0;color:var(--mute);font-size:12px;line-height:1.4}
+.spm-readout b{color:var(--ink)}
+.spm-empty{color:var(--mute);font-size:12.5px;padding:22px 10px;text-align:center;background:#fff;border:1px dashed #dbe5f3;border-radius:10px}
+.st-chg{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.st-chg .badge{min-width:0;padding:2px 6px;font-size:10.5px}
+.st-chg .old{opacity:.72}
+.st-arr{color:var(--mute);font-size:11px;font-weight:800}
+@media(max-width:820px){.spm-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.spm{padding:10px;align-items:flex-end}.spm-dialog{height:min(88vh,720px);padding:16px 16px 18px;border-radius:16px 16px 12px 12px}.spm-act{flex:1 1 auto;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.spm,.spm-backdrop,.spm-dialog{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="hero"><span class="eyebrow">IUCN RED LIST × GBIF</span><h1>Status konservasi dan sebaran spesies Indonesia</h1><p id="hero-sum">Memuat ringkasan…</p></div></header>
+<main id="app"><div class="card loading-state" role="status" aria-live="polite"><span>Memuat data dashboard…</span><div class="loading-skeleton" aria-hidden="true"><i></i><i></i><i></i></div></div></main>
+<footer><b>Sumber data dan sitasi</b><p>GBIF.org (12 October 2026) GBIF Occurrence Download <a href="https://doi.org/10.15468/dl.tnyp3w" target="_blank" rel="noopener">https://doi.org/10.15468/dl.tnyp3w</a></p><p>IUCN. The IUCN Red List of Threatened Species. <a href="https://www.iucnredlist.org/search?dl=true&amp;permalink=4117c06f-d649-4037-b680-166c6eb91429" target="_blank" rel="noopener">Search on 2026-09-28 at 06:51:05</a></p><p>Rilis IUCN untuk riwayat status keterancaman: <code>2026-09-28</code> dan <code>2026-12-20</code> (lihat <code>data/iucn_status_history.json</code>).</p><small>Foto pada popup mengikuti hak cipta dan lisensi masing-masing pemotret (tertera di popup). Peta dasar &copy; OpenStreetMap.</small></footer>
+<div class="spm" id="spm" hidden>
+  <div class="spm-backdrop" data-close="1"></div>
+  <section class="spm-dialog" role="dialog" aria-modal="true" aria-labelledby="spm-title" tabindex="-1">
+    <button type="button" class="spm-x" id="spm-close" aria-label="Tutup profil spesies" title="Tutup">×</button>
+    <div id="spm-body"></div>
+  </section>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const fmt = n => Number(n).toLocaleString('id-ID');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NA = 'Tidak diketahui';
+const gbifLink = d => {
+  const k = d.gbif_speciesKey || d.resolved_key;
+  return k ? `<a href="https://www.gbif.org/taxon/${encodeURIComponent(k)}" target="_blank" rel="noopener" title="Buka halaman spesies di GBIF">GBIF ↗</a>`
+           : `<a href="https://www.gbif.org/species/search?q=${encodeURIComponent(d.iucn_name)}" target="_blank" rel="noopener" title="Tidak ada kunci taksonomi, cari di GBIF">Cari ↗</a>`;
+};
+const CATS = [
+  ['CR','Critically Endangered','#d81e05','#fff'], ['EN','Endangered','#fc7f3f','#000'],
+  ['VU','Vulnerable','#f9e814','#000'], ['NT','Near Threatened','#cce226','#000'],
+  ['LC','Least Concern','#60c659','#000'], ['DD','Data Deficient','#9aa5a0','#000'],
+  ['EW','Extinct in the Wild','#542344','#fff'], ['EX','Extinct','#555','#fff']];
+const CINFO = Object.fromEntries(CATS.map(c => [c[0], c]));
+const CATNAME = Object.fromEntries(CATS.map(c => [c[0], c[1]]));
+const RANK = { LC: 0, NT: 1, VU: 2, EN: 3, CR: 4, EW: 5, EX: 6 };
+const THREAT = ['CR','EN','VU'];
+
+const jget = n => fetch('data/' + n + '.json').then(r => { if (!r.ok) throw 0; return r.json(); });
+// iucn_sequence.json dan iucn_sequence_points.json bersifat opsional (dibuat notebook 4_match_sequence_iucn.ipynb)
+// iucn_status_history.json berisi riwayat status IUCN lintas rilis (dibuat notebook 5_update_species.ipynb)
+Promise.all([jget('dash_species'), jget('dash_year').catch(() => null), jget('dash_grid').catch(() => null),
+             jget('iucn_sequence').catch(() => null), jget('iucn_sequence_points').catch(() => null),
+             jget('iucn_status_history').catch(() => null)])
+  .then(([rows, yearD, gridD, seqD, seqP, hist]) => init(rows, yearD, gridD, seqD, seqP, hist)).catch(() => {
+  $('#hero-sum').textContent = 'Data belum dapat dimuat.';
+  $('#app').innerHTML = '<div class="err"><b>Data tidak dapat dimuat.</b><br>Jalankan <code>export_dashboard_data.py</code> sampai selesai agar ' +
+    '<code>data/dash_species.json</code>, <code>dash_year.json</code>, dan <code>dash_grid.json</code> terbentuk, lalu buka halaman ini lewat server lokal: ' +
+    '<code>python -m http.server 8000</code> di folder yang berisi file ini.</div>';
+});
+
+function init(rows, yearD, gridD, seqD, seqP, hist) {
+  // ---- riwayat status IUCN lintas rilis (public/data/iucn_status_history.json, append-only) ----
+  const HIST = hist && hist.taxa ? hist : null;
+  const timelineFor = name => {
+    if (!HIST) return [];
+    const ids = (HIST.name_index && HIST.name_index[name]) || [];
+    const per = new Map();
+    ids.forEach(id => {
+      const node = HIST.taxa[String(id)];
+      if (!node) return;
+      (node.snapshots || []).forEach(s => {
+        const cur = per.get(s.release);
+        if (!cur || (s.name === name && cur.name !== name)) per.set(s.release, s);
+      });
+    });
+    return [...per.values()].sort((a, b) => String(a.release).localeCompare(String(b.release)));
+  };
+  rows.forEach((d, i) => {
+    d._idx = i;
+    d.timeline = timelineFor(d.iucn_name);
+    if (d.timeline.length) {
+      const last = d.timeline[d.timeline.length - 1];
+      if (last.category) d.category = last.category;   // status terbaru mengikuti riwayat
+      if (last.trend) d.trend = last.trend;
+      if (last.name && last.name !== d.iucn_name) d.latest_iucn_name = last.name;
+      d.status_release = last.release;
+    }
+  });
+  rows.forEach(d => {
+    ['kingdom', 'class', 'order', 'family', 'trend'].forEach(k => { d[k] = d[k] || NA; });
+    d.category = d.category || 'NE'; d.cat = CINFO[d.category] ? d.category : 'NE';
+    d.st = d.match_status || (d.matched ? 'tercocok' : 'tidak ditemukan di GBIF');
+  });
+
+  // ---- data sequence + koordinat: dicocokkan ke baris tabel lewat nama ilmiah IUCN ----
+  const HAS_SEQ = !!(seqD && seqD.species);
+  const rowBySeq = new Map();                       // indeks spesies di iucn_sequence.json -> baris dashboard
+  rows.forEach(d => { d.n_seq = 0; });
+  if (HAS_SEQ) {
+    const byName = new Map(rows.map(d => [String(d.iucn_name || '').toLowerCase().trim(), d]));
+    seqD.species.forEach(s => {
+      const d = byName.get(String(s.name || '').toLowerCase().trim());
+      if (d) { d.n_seq = s.nRecords; d.seq_idx = s.idx; rowBySeq.set(s.idx, d); }
+    });
+  }
+
+  // titik sequence dikelompokkan per spesies (kunci = indeks spesies) agar bisa ditampilkan per spesies
+  const ptsBySeq = new Map();
+  if (seqP) seqP.forEach(([la, lo, i]) => { let a = ptsBySeq.get(i); if (!a) ptsBySeq.set(i, a = []); a.push([la, lo]); });
+
+  const yMap = new Map(), gMap = new Map();
+  if (yearD) yearD.keys.forEach((k, i) => yMap.set(k, yearD.data[i]));
+  if (gridD) gridD.keys.forEach((k, i) => gMap.set(k, gridD.data[i]));
+  const cells = gridD ? gridD.cells : [];
+
+  $('#app').innerHTML = `
+  <section class="card filters" id="filters">
+    <div class="fh"><h2>Filter data</h2><span class="meta" id="fsum"></span><button id="freset" type="button">Reset filter</button></div>
+    <div class="fgrid" id="fgrid"></div>
+    <div class="chips" id="f-cat"></div>
+  </section>
+  <section class="stats">
+    <div class="card stat"><b id="s-n"></b><span id="s-nl"></span></div>
+    <div class="card stat"><b id="s-m"></b><span id="s-ml"></span></div>
+    <div class="card stat"><b id="s-o"></b><span>total occurrence spesies tercocok (dihitung sekali per spesies GBIF)</span></div>
+    <div class="card stat"><b id="s-q"></b><span id="s-ql"></span></div>
+    <div class="card stat"><b id="s-r"></b><span id="s-rl"></span></div>
+  </section>
+  <div class="map-list-layout">
+  <section class="card" id="mapcard">
+    <div class="mh"><h2 id="mtitle">Peta occurrence</h2><span class="btns"><label class="sw"><input type="checkbox" id="heatchk" checked> Heatmap</label><label class="sw" id="seqsw" title="Tampilkan atau sembunyikan titik sequence semua spesies yang sesuai filter"><input type="checkbox" id="seqchk"> Semua titik sequence</label><button id="reset" hidden>Reset Map</button><button id="more" hidden>Muat 300 titik lagi</button></span></div>
+    <div class="meta" id="mstat">Heatmap menampilkan kepadatan occurrence spesies IUCN yang tercocok dan mengikuti filter di bagian atas. Centang kotak "Occurrence" atau "Sequence" pada daftar spesies untuk menampilkan titik per spesies.</div>
+    <div class="meta" id="seqstat"></div>
+    <div id="map"></div>
+    <div class="legend"><span><i class="dot"></i>Titik occurrence (warna mengikuti kategori IUCN)</span><span><i class="dot p"></i>Bergaris tebal: ada foto</span><span><i class="dot s"></i>Ungu: titik sequence + koordinat (besar = spesies yang dipilih di tabel)</span><span id="rampLeg"><i class="ramp"></i>Heatmap: sedikit ke banyak (skala log)</span></div>
+  </section>
+  <section class="card species-card"><h2>Daftar spesies</h2>
+    <p class="sub">Daftar mengikuti filter di bagian atas dan memuat semua spesies yang sesuai, termasuk yang belum punya occurrence. <b>Klik nama spesies</b> untuk membuka profil singkat, riwayat status, dan grafik occurrence per tahun. Centang kotak pada kolom "Occurrence" atau "Sequence" untuk menampilkan titik spesies itu di peta, hilangkan centang untuk menyembunyikannya. Kotak abu-abu berarti tidak ada data. Tautan "GBIF" membuka halaman spesiesnya.</p>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Cari nama spesies atau family…" aria-label="Cari">
+    </div>
+    <div class="species-table"><div class="species-table-inner">
+    <div class="cols th">
+      <span class="hs"><button data-k="iucn_name">Spesies</button><button data-k="family">Famili</button></span><button data-k="category" title="Status terbaru IUCN; bila berubah antar rilis ditampilkan sebagai status lama → status baru">Status</button>
+      <button data-k="n_occurrence" class="num">Occurrence</button><button data-k="n_seq" class="num">Sequence</button><button data-k="last_year" class="num">Terakhir</button><span class="num">GBIF</span>
+    </div>
+    <div class="vs" id="vs" tabindex="0"><div id="sp"></div><div class="rows" id="rows"></div></div>
+    </div></div>
+    <div class="meta" id="count"></div>
+  </section>
+  </div>
+  <section class="grid">
+    <div class="card"><h2>Cakupan GBIF per kategori IUCN</h2><p class="sub">Bar berwarna menunjukkan porsi spesies IUCN yang punya occurrence di GBIF.</p><div id="cov"></div></div>
+    <div class="card"><h2>Occurrence per tahun</h2><p class="sub">Isi satu tahun, atau rentang tahun, untuk melihat jumlah occurrence spesies IUCN yang tercocok dan sesuai filter.</p><div class="yrctl"><label>Dari tahun<input type="number" id="y0" inputmode="numeric"></label><label>Sampai tahun<input type="number" id="y1" inputmode="numeric"></label><button id="yall" type="button">Semua tahun</button></div><div id="yr"></div><div class="meta" id="yrnote"></div></div>
+    <div class="card" id="seqcard"><h2>Sequence + koordinat per kategori IUCN</h2><p class="sub">Bar berwarna menunjukkan porsi spesies IUCN (sesuai filter) yang punya data sequence beserta koordinat.</p><div id="seqcov"></div></div>
+  </section>
+  `;
+  if (!HAS_SEQ) {   // tanpa data sequence, kartu dan grafiknya disembunyikan
+    ['#s-q', '#s-r'].forEach(i => { $(i).closest('.stat').style.display = 'none'; });
+    $('#seqcard').style.display = 'none';
+  }
+
+  const pc = (a, b) => (b ? a / b * 100 : 0).toFixed(1).replace('.', ',') + '%';
+  const present = CATS.filter(c => rows.some(d => d.cat === c[0]));
+  if (rows.some(d => d.cat === 'NE')) present.push(['NE', 'Lainnya / belum dinilai', '#9aa5a0', '#000']);
+
+  // ---- profil spesies: dialog saat nama di daftar diklik (tanpa dropdown besar) ----
+  const catBadge = c => {
+    const ci = CINFO[c] || ['NE', '', '#9aa5a0', '#000'];
+    return `<span class="badge" style="background:${ci[2]};color:${ci[3]}">${esc(c || '–')}</span>`;
+  };
+  const changeInfo = (prev, cur) => {
+    if (!prev) return { cls: 'same', txt: 'snapshot awal' };
+    if (prev.category !== cur.category) {
+      const a = RANK[prev.category], b = RANK[cur.category];
+      if (a != null && b != null)
+        return { cls: b > a ? 'worse' : 'better', txt: (b > a ? 'memburuk' : 'membaik') + ': ' + prev.category + ' → ' + cur.category };
+      return { cls: 'neutral', txt: 'berubah: ' + prev.category + ' → ' + cur.category };
+    }
+    if (prev.name !== cur.name) return { cls: 'neutral', txt: 'nama berubah' };
+    return { cls: 'same', txt: 'tetap' };
+  };
+  const TREND_ID = { Decreasing: 'Menurun', Stable: 'Stabil', Increasing: 'Meningkat' };
+  const yearSeries = d => {
+    const yp = d.gbif_speciesKey ? yMap.get(d.gbif_speciesKey) : null;
+    if (!yp) return [];
+    const out = [];
+    for (let i = 0; i < yp.length; i += 2) if (yp[i + 1] > 0) out.push([yp[i], yp[i + 1]]);
+    return out.sort((a, b) => a[0] - b[0]);
+  };
+  const chartHtml = series => {
+    if (!series.length) return '<div class="spm-empty">Belum ada data occurrence GBIF per tahun untuk spesies ini.</div>';
+    const W = 620, H = 210, L = 42, R = 12, T = 16, B = 30;
+    const pw = W - L - R, ph = H - T - B;
+    const x0 = series[0][0], x1 = series[series.length - 1][0];
+    const maxY = Math.max(...series.map(p => p[1]));
+    const step = pw / (x1 - x0 + 1);
+    const bw = Math.max(1.2, Math.min(16, step * 0.72));
+    const byYear = new Map(series);
+    let peak = series[0];
+    series.forEach(p => { if (p[1] > peak[1]) peak = p; });
+    let grid = '';
+    [...new Set([0, Math.round(maxY / 2), maxY])].forEach(v => {
+      const y = T + ph * (1 - v / maxY);
+      grid += `<line x1="${L}" y1="${y}" x2="${W - R}" y2="${y}" stroke="#e5ecf6" stroke-width="1"/>` +
+        `<text x="${L - 6}" y="${y + 3}" text-anchor="end" font-size="10" fill="#64748b">${fmt(v)}</text>`;
+    });
+    let bars = '';
+    for (let yr = x0; yr <= x1; yr++) {
+      const v = byYear.get(yr) || 0;
+      if (!v) continue;
+      const h = Math.max(2, v / maxY * ph);
+      const x = L + (yr - x0) * step + (step - bw) / 2;
+      const y = T + ph - h;
+      bars += `<rect class="spm-bar" data-yr="${yr}" data-n="${v}" x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${bw.toFixed(2)}" height="${h.toFixed(2)}" rx="1.5" fill="${yr === peak[0] ? '#2563eb' : '#93c5fd'}"><title>${yr}: ${fmt(v)} occurrence</title></rect>`;
+    }
+    const ticks = [...new Set([x0, Math.round((x0 + x1) / 2), x1])];
+    const xlabels = ticks.map(yr => {
+      const cx = L + (yr - x0) * step + step / 2;
+      const anchor = ticks.length === 1 ? 'middle' : yr === x0 ? 'start' : yr === x1 ? 'end' : 'middle';
+      return `<text x="${cx.toFixed(1)}" y="${H - 9}" text-anchor="${anchor}" font-size="10.5" fill="#64748b">${yr}</text>`;
+    }).join('');
+    return `<div class="spm-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik jumlah occurrence GBIF per tahun" data-x0="${x0}" data-x1="${x1}" data-l="${L}" data-pw="${pw}">${grid}${bars}${xlabels}</svg></div>`;
+  };
+  const profileHtml = d => {
+    const tl = d.timeline || [];
+    const series = yearSeries(d);
+    const peak = series.length ? series.reduce((a, b) => b[1] > a[1] ? b : a, series[0]) : null;
+    const hasOcc = d.n_occurrence > 0, hasSeq = d.n_seq > 0;
+    const rels = tl.map((s, i) => `<button type="button" class="spm-rel${i === tl.length - 1 ? ' on' : ''}" data-rel="${i}" role="tab" aria-selected="${i === tl.length - 1}">${esc(s.release)}${catBadge(s.category)}</button>`).join('');
+    const panels = tl.map((s, i) => {
+      const ch = changeInfo(i ? tl[i - 1] : null, s);
+      const meta = [];
+      if (s.name && s.name !== d.iucn_name) meta.push('Nama di rilis ini: <em>' + esc(s.name) + '</em>');
+      if (s.trend && s.trend !== 'Unknown') meta.push('Tren: ' + esc(TREND_ID[s.trend] || s.trend));
+      if (s.criteria) meta.push('Kriteria: ' + esc(s.criteria));
+      if (s.year != null) meta.push('Dinilai: ' + esc(s.year));
+      return `<div class="spm-relpanel" data-rel="${i}" role="tabpanel" ${i === tl.length - 1 ? '' : 'hidden'}>
+        <div class="spm-relhead"><b>${esc(CATNAME[s.category] || s.category || 'Tidak diketahui')}</b><span class="spm-change ${ch.cls}">${esc(ch.txt)}</span></div>
+        ${meta.length ? '<small>' + meta.join(' · ') + '</small>' : ''}
+      </div>`;
+    }).join('');
+    const nChg = tl.reduce((n, s, i) => n + (i && tl[i - 1].category !== s.category ? 1 : 0), 0);
+    const sum = tl.length > 1
+      ? (nChg ? `Status berubah <b>${nChg}</b> kali: <b>${esc(tl[0].category)} → ${esc(tl[tl.length - 1].category)}</b>.` : 'Status tidak berubah antar rilis.')
+      : tl.length === 1 ? `Baru tercatat di rilis ${esc(tl[0].release)}.`
+      : 'Riwayat status belum tersedia untuk spesies ini.';
+    const statusBlock = tl.length
+      ? `<div class="spm-relbar" role="tablist" aria-label="Rilis IUCN">${rels}</div>${panels}<div class="spm-note">${sum}</div>`
+      : '<div class="spm-empty">Riwayat status belum tersedia.</div>';
+    const rename = d.latest_iucn_name ? ` <span class="spm-rename">(nama terbaru: <em>${esc(d.latest_iucn_name)}</em>)</span>` : '';
+    const tax = [d.family, d.class, d.order].filter(x => x && x !== NA).join(' · ');
+    const gbifNote = d.gbif_species && d.gbif_species !== d.iucn_name
+      ? ` · ${d.match_type ? esc(d.match_type) + ' → ' : 'dicocokkan ke '}<em>${esc(d.gbif_species)}</em>` : '';
+    const actions = [
+      hasOcc ? `<button type="button" class="spm-act" data-act="occ">Lihat occurrence di peta · ${fmt(d.n_occurrence)}</button>` : '',
+      hasSeq ? `<button type="button" class="spm-act seq" data-act="seq">Lihat sequence di peta · ${fmt(d.n_seq)}</button>` : ''
+    ].join('');
+    const noDataText = d.match_status || (d.matched ? 'Tidak ada occurrence GBIF' : 'tidak ditemukan di GBIF');
+    const noData = !hasOcc ? `<div class="spm-note">${esc(noDataText.charAt(0).toUpperCase() + noDataText.slice(1))}</div>` : '';
+    const defaultRead = peak ? `Puncak ${peak[0]} (${fmt(peak[1])} occurrence). Arahkan kursor ke grafik untuk melihat jumlah per tahun.` : '';
+    const chartBlock = series.length
+      ? chartHtml(series) + `<div class="spm-readout" id="spm-readout" data-default="${esc(defaultRead)}">${esc(defaultRead)}</div>`
+      : chartHtml(series);
+    return `<div class="spm-head">
+        <h2 class="spm-title" id="spm-title"><em>${esc(d.iucn_name)}</em></h2>
+        ${catBadge(d.category)} <span class="rank">${esc(CATNAME[d.category] || d.category || '')}</span>${rename}
+        <span class="spm-sub">${esc(tax || NA)} · ${gbifLink(d)}${gbifNote}</span>
+      </div>
+      ${actions ? `<div class="spm-actions">${actions}</div>` : ''}${noData}
+      <div class="spm-grid">
+        <div class="spm-block"><h3>Status keterancaman</h3>${statusBlock}</div>
+        <div class="spm-block"><h3>Occurrence per tahun</h3>${chartBlock}</div>
+      </div>`;
+  };
+  const modalEl = $('#spm'), modalBody = $('#spm-body'), modalClose = $('#spm-close');
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FADE_MS = 180;
+  let lastFocus = null, activeSpecies = null, closeTimer = null, openFrame = null, hotBar = null;
+  const clearHot = () => { if (hotBar) { hotBar.classList.remove('hot'); hotBar = null; } };
+  const closeProfile = () => {
+    if (modalEl.hidden || closeTimer) return;
+    activeSpecies = null;
+    if (openFrame) { cancelAnimationFrame(openFrame); openFrame = null; }
+    clearHot();
+    modalEl.classList.remove('open');
+    const finish = () => {
+      closeTimer = null;
+      if (modalEl.classList.contains('open')) return;
+      modalEl.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+    };
+    if (reduceMotion) finish();
+    else closeTimer = setTimeout(finish, FADE_MS);
+  };
+  const openProfile = d => {
+    if (!d) return;
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    if (openFrame) { cancelAnimationFrame(openFrame); openFrame = null; }
+    if (modalEl.hidden) lastFocus = document.activeElement;
+    activeSpecies = d;
+    clearHot();
+    modalBody.innerHTML = profileHtml(d);
+    modalBody.scrollTop = 0;
+    modalEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+    const show = () => { openFrame = null; modalEl.classList.add('open'); };
+    if (reduceMotion) show();
+    else openFrame = requestAnimationFrame(() => { openFrame = requestAnimationFrame(show); });
+    modalClose.focus({ preventScroll: true });
+  };
+  window.openSpeciesProfile = openProfile;
+  modalClose.onclick = closeProfile;
+  modalEl.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeProfile(); });
+  modalBody.addEventListener('click', e => {
+    const rel = e.target.closest('.spm-rel');
+    if (rel) {
+      const idx = rel.dataset.rel;
+      modalBody.querySelectorAll('.spm-rel').forEach(b => { const on = b === rel; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      modalBody.querySelectorAll('.spm-relpanel').forEach(p => { p.hidden = p.dataset.rel !== idx; });
+      return;
+    }
+    const act = e.target.closest('.spm-act');
+    if (act && activeSpecies) {
+      const mode = act.dataset.act, d = activeSpecies;
+      if (mode !== 'occ' && mode !== 'seq') return;
+      const already = mapSpecies === d && (mode === 'occ' ? mapOccurrenceVisible : mapSequenceVisible);
+      closeProfile();
+      if (already) $('#mapcard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else if (typeof selectSpecies === 'function') selectSpecies(d, mode);
+    }
+  });
+  modalBody.addEventListener('mousemove', e => {
+    const svg = e.target.closest && e.target.closest('.spm-chart svg');
+    if (!svg) return;
+    const box = svg.getBoundingClientRect();
+    if (!box.width) return;
+    const vx = (e.clientX - box.left) / box.width * 620;
+    const x0 = +svg.dataset.x0, x1 = +svg.dataset.x1, L = +svg.dataset.l, pw = +svg.dataset.pw;
+    let yr = x0 + Math.floor((vx - L) / pw * (x1 - x0 + 1));
+    yr = Math.max(x0, Math.min(x1, yr));
+    const bar = svg.querySelector(`rect[data-yr="${yr}"]`);
+    if (hotBar && hotBar !== bar) hotBar.classList.remove('hot');
+    if (bar) bar.classList.add('hot');
+    hotBar = bar;
+    const read = modalBody.querySelector('#spm-readout');
+    if (read) read.innerHTML = `Tahun <b>${yr}</b>: <b>${fmt(bar ? +bar.dataset.n : 0)}</b> occurrence`;
+  });
+  modalBody.addEventListener('mouseout', e => {
+    const svg = e.target.closest && e.target.closest('.spm-chart svg');
+    if (!svg) return;
+    if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.spm-chart svg') === svg) return;
+    if (hotBar) { hotBar.classList.remove('hot'); hotBar = null; }
+    const read = modalBody.querySelector('#spm-readout');
+    if (read) read.textContent = read.dataset.default || '';
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modalEl.hidden) closeProfile(); });
+  modalEl.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || modalEl.hidden) return;
+    const f = [...modalEl.querySelectorAll('button, a[href]')].filter(el => !el.disabled && el.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  // ---- filter: setiap pilihan hanya menampilkan nilai yang masih tersedia (dihitung dari filter lain) ----
+  const S = { kingdom: '', class: '', order: '', family: '', trend: '', status: '', seq: '', cats: new Set() };
+  const statusOK = (d, v) => v === 'm' ? d.matched : v === 'u' ? !d.matched : v === 'n' ? d.st.startsWith('tidak')
+    : v === 's' ? String(d.match_type || '').startsWith('sinonim') : true;
+  const match = (d, skip) => {
+    for (const k of ['kingdom', 'class', 'order', 'family', 'trend']) if (k !== skip && S[k] && d[k] !== S[k]) return false;
+    if (skip !== 'cat' && S.cats.size && !S.cats.has(d.cat)) return false;
+    if (skip !== 'seq' && S.seq && (S.seq === 'y') !== (d.n_seq > 0)) return false;   // filter sequence + koordinat
+    return skip === 'status' || statusOK(d, S.status);
+  };
+  const facet = k => {
+    const m = new Map();
+    rows.forEach(d => { if (match(d, k)) m.set(d[k], (m.get(d[k]) || 0) + 1); });
+    if (S[k] && !m.has(S[k])) m.set(S[k], 0);
+    return [...m].sort((a, b) => a[0] === NA ? 1 : b[0] === NA ? -1 : a[0].localeCompare(b[0]));
+  };
+  const STATUS = [['', 'Semua spesies IUCN'], ['m', 'Punya occurrence'], ['u', 'Tanpa occurrence'], ['n', 'Data tidak ada di GBIF'], ['s', 'Dicocokkan lewat sinonim']];
+  const FIELDS = [['kingdom', 'Kingdom', 'Semua kingdom'], ['class', 'Kelas', 'Semua kelas'], ['order', 'Ordo', 'Semua ordo'],
+                  ['family', 'Famili', 'Semua famili'], ['status', 'Status pencocokan', ''], ['trend', 'Tren populasi', 'Semua tren']];
+  if (HAS_SEQ) FIELDS.splice(5, 0, ['seq', 'Sequence + koordinat', '']);   // filter baru, tepat setelah Status pencocokan
+  const CB = {};
+  $('#fgrid').innerHTML = FIELDS.map(([k, name]) => `<div class="cb" data-k="${k}"><span class="cl">${name}</span>
+    <button type="button" class="cb-btn" aria-haspopup="listbox"></button>
+    <div class="cb-pop" hidden><input class="cb-q" type="search" placeholder="Cari ${name.toLowerCase()}…" autocomplete="off"><ul class="cb-list" role="listbox"></ul></div></div>`).join('');
+  $('.cb[data-k="kingdom"]').style.display = new Set(rows.map(d => d.kingdom)).size < 2 ? 'none' : '';
+  // opsi filter sequence: jumlah spesies dihitung dari filter lain yang sedang aktif
+  const seqOpts = () => {
+    let y = 0, n = 0;
+    rows.forEach(d => { if (match(d, 'seq')) { d.n_seq > 0 ? y++ : n++; } });
+    return [['', 'Semua spesies', y + n], ['y', 'Punya sequence + koordinat', y], ['n', 'Tanpa sequence', n]];
+  };
+  const cbOpts = k => k === 'status' ? STATUS.map(([v, l]) => [v, l, null]) : k === 'seq' ? seqOpts()
+    : [['', FIELDS.find(f => f[0] === k)[2], null], ...facet(k).map(([v, n]) => [v, v, n])];
+  const cbDraw = k => {
+    const box = $(`.cb[data-k="${k}"]`), q = box.querySelector('.cb-q').value.trim().toLowerCase();
+    box.querySelector('.cb-list').innerHTML = CB[k].filter(o => !q || o[1].toLowerCase().includes(q)).map(o =>
+      `<li role="option" data-v="${esc(o[0])}" class="${o[0] === S[k] ? 'sel' : ''}"><span>${esc(o[1])}</span>${o[2] != null ? `<small>${fmt(o[2])}</small>` : ''}</li>`).join('')
+      || '<li class="none">Tidak ada hasil</li>';
+  };
+
+  let F = rows, UK = new Map(), totalNow = 0;
+  const activeText = () => [S.kingdom && 'kingdom ' + S.kingdom, S.class && 'kelas ' + S.class, S.order && 'ordo ' + S.order,
+    S.family && 'famili ' + S.family, S.trend && 'tren ' + S.trend, S.status && STATUS.find(o => o[0] === S.status)[1].toLowerCase(),
+    S.seq && (S.seq === 'y' ? 'punya sequence + koordinat' : 'tanpa sequence'),
+    S.cats.size && 'kategori ' + [...S.cats].join('/')].filter(Boolean).join(', ');
+
+  const refreshFilters = () => {
+    FIELDS.forEach(([k]) => {
+      CB[k] = cbOpts(k);
+      const box = $(`.cb[data-k="${k}"]`);
+      box.querySelector('.cb-btn').textContent = (CB[k].find(o => o[0] === S[k]) || CB[k][0])[1];
+      box.classList.toggle('on', !!S[k]);
+      if (!box.querySelector('.cb-pop').hidden) cbDraw(k);
+    });
+    const cm = new Map();
+    rows.forEach(d => { if (match(d, 'cat')) cm.set(d.cat, (cm.get(d.cat) || 0) + 1); });
+    $('#f-cat').innerHTML = '<span class="fl">Kategori IUCN</span>' + present.map(c =>
+      `<button type="button" class="chip${S.cats.has(c[0]) ? ' on' : ''}" data-c="${c[0]}" style="--c:${c[2]}" title="${esc(c[1])}"><i></i>${c[0]} <small>${fmt(cm.get(c[0]) || 0)}</small></button>`).join('');
+    const n = ['kingdom', 'class', 'order', 'family', 'trend', 'status', 'seq'].filter(k => S[k]).length + (S.cats.size ? 1 : 0);
+    $('#fsum').textContent = `${fmt(F.length)} dari ${fmt(rows.length)} spesies sesuai filter` + (n ? ` (${n} filter aktif)` : '');
+    $('#freset').disabled = !n;
+  };
+
+  // ---- ringkasan (kartu dan teks header) mengikuti filter ----
+  const refreshSummary = () => {
+    UK = new Map();   // occurrence dihitung sekali per spesies GBIF (dua spesies IUCN bisa menunjuk satu spesies GBIF)
+    F.forEach(d => { if (d.matched && d.gbif_speciesKey && !UK.has(d.gbif_speciesKey)) UK.set(d.gbif_speciesKey, d.n_occurrence); });
+    totalNow = 0; UK.forEach(v => { totalNow += v; });
+    const m = F.filter(d => d.matched).length;
+    const sq = F.filter(d => d.n_seq > 0), sqRec = sq.reduce((a, d) => a + d.n_seq, 0);
+    const topSq = sq.reduce((a, d) => (!a || d.n_seq > a.n_seq) ? d : a, null);
+    $('#s-n').textContent = fmt(F.length);
+    $('#s-nl').textContent = F.length === rows.length ? 'spesies di daftar IUCN' : `spesies sesuai filter (dari ${fmt(rows.length)})`;
+    $('#s-m').textContent = pc(m, F.length);
+    $('#s-ml').textContent = `${fmt(m)} spesies tercocok dengan GBIF`;
+    $('#s-o').textContent = fmt(totalNow);
+    $('#s-q').textContent = fmt(sq.length);
+    $('#s-ql').textContent = `spesies punya sequence dan koordinat (${pc(sq.length, F.length)} dari spesies sesuai filter)`;
+    $('#s-r').textContent = fmt(sqRec);
+    $('#s-rl').textContent = 'record sequence dengan koordinat' + (sq.length ? ` (rata-rata ${(sqRec / sq.length).toFixed(1).replace('.', ',')} per spesies)` : '');
+    if (!F.length) { $('#hero-sum').textContent = 'Tidak ada spesies yang sesuai dengan filter.'; return; }
+    const act = activeText(), syn = F.filter(d => String(d.match_type || '').startsWith('sinonim')).length;
+    const nf = F.filter(d => d.st.startsWith('tidak')).length, thr = F.filter(d => THREAT.includes(d.cat));
+    const thrM = thr.filter(d => d.matched).length, top = F.reduce((a, d) => d.n_occurrence > a.n_occurrence ? d : a, F[0]);
+    $('#hero-sum').innerHTML = (act ? `<b>Filter aktif:</b> ${esc(act)}. ` : '') +
+      `Dari <b>${fmt(F.length)}</b> spesies ${act ? 'yang sesuai filter' : 'pada daftar IUCN Red List'}, <b>${fmt(m)}</b> (${pc(m, F.length)}) punya occurrence di GBIF Indonesia, dengan total <b>${fmt(totalNow)}</b> occurrence. ` +
+      `Sebanyak <b>${fmt(syn)}</b> spesies dicocokkan lewat sinonim atau variasi nama, <b>${fmt(F.length - m)}</b> belum punya occurrence (<b>${fmt(nf)}</b> di antaranya tidak ditemukan di GBIF).` +
+      (thr.length ? ` Pada spesies terancam (CR, EN, VU), <b>${fmt(thrM)}</b> dari <b>${fmt(thr.length)}</b> (${pc(thrM, thr.length)}) punya occurrence.` : '') +
+      (HAS_SEQ ? ` Sebanyak <b>${fmt(sq.length)}</b> spesies (${pc(sq.length, F.length)}) punya sequence dengan koordinat, total <b>${fmt(sqRec)}</b> record` +
+        (sq.length ? `; terbanyak <em>${esc(topSq.iucn_name)}</em> (${fmt(topSq.n_seq)}).` : '.') : '') +
+      (top.n_occurrence ? ` Occurrence terbanyak dimiliki <em>${esc(top.iucn_name)}</em> (${fmt(top.n_occurrence)}).` : '');
+  };
+
+  const drawCov = () => {
+    $('#cov').innerHTML = present.map(([c, name, col]) => {
+      const all = F.filter(d => d.cat === c), m = all.filter(d => d.matched).length;
+      return all.length ? `<div class="bar"><span>${c} ${esc(name)}</span><i><u style="width:${m / all.length * 100}%;background:${col}"></u></i>
+        <span class="v">${fmt(m)} / ${fmt(all.length)}</span></div>` : '';
+    }).join('') || '<div class="meta">Tidak ada data untuk filter ini.</div>';
+  };
+
+  const drawSeqCov = () => {
+    if (!HAS_SEQ) return;
+    $('#seqcov').innerHTML = present.map(([c, name, col]) => {
+      const all = F.filter(d => d.cat === c), sq = all.filter(d => d.n_seq > 0);
+      return all.length ? `<div class="bar"><span>${c} ${esc(name)}</span><i><u style="width:${sq.length / all.length * 100}%;background:${col}"></u></i>
+        <span class="v">${fmt(sq.length)} / ${fmt(all.length)}</span></div>` : '';
+    }).join('') || '<div class="meta">Tidak ada data untuk filter ini.</div>';
+  };
+
+  let byYear = new Map(), yrTotal = 0, minY = 0, maxY = 0, yrCustom = false;
+  const compact = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' jt' : n >= 1e3 ? Math.round(n / 1e3) + ' rb' : String(Math.round(n));
+  const yin0 = $('#y0'), yin1 = $('#y1');
+  const drawYear = () => {
+    if (!byYear.size) { $('#yr').innerHTML = '<div class="err">' + (yMap.size ? 'Tidak ada data tahun untuk filter ini.' : 'Data tahunan belum ada. Jalankan <code>export_dashboard_data.py</code> agar <code>data/dash_year.json</code> terbentuk.') + '</div>'; $('#yrnote').textContent = ''; return; }
+    let a = parseInt(yin0.value), b = parseInt(yin1.value);
+    if (isNaN(a)) a = minY; if (isNaN(b)) b = maxY;
+    a = Math.min(Math.max(a, minY), maxY); b = Math.min(Math.max(b, minY), maxY);
+    if (a > b) [a, b] = [b, a];
+    yin0.value = a; yin1.value = b;
+    let v0 = a, v1 = b;   // jendela grafik minimal 10 tahun agar tetap terbaca
+    if (v1 - v0 + 1 < 10) { v0 = Math.round((a + b) / 2) - 4; v1 = v0 + 9; if (v0 < minY) { v0 = minY; v1 = minY + 9; } if (v1 > maxY) { v1 = maxY; v0 = Math.max(maxY - 9, 0); } }
+    const W = Math.max(300, Math.round($('#yr').clientWidth || 640)), H = W < 480 ? 230 : 270;
+    const X0 = W < 480 ? 40 : 48, T = 10, B = 28, pw = W - X0 - 8, ph = H - T - B, span = v1 - v0 + 1, bw = pw / span;
+    let mx = 1; for (let y = v0; y <= v1; y++) mx = Math.max(mx, byYear.get(y) || 0);
+    const step = [1, 2, 5, 10, 20, 25, 50, 100].find(s => span / s <= (W < 480 ? 5 : 8)) || 100;
+    let g = '';
+    for (let i = 0; i <= 4; i++) {
+      const y = T + ph - ph * i / 4;
+      g += `<line x1="${X0}" x2="${W - 8}" y1="${y}" y2="${y}" stroke="#e5ecf6"/><text x="${X0 - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${compact(mx * i / 4)}</text>`;
+    }
+    for (let y = v0; y <= v1; y++) {
+      const n = byYear.get(y) || 0, px = X0 + (y - v0) * bw, h = n / mx * ph, sel = y >= a && y <= b;
+      g += `<g class="b"><title>${y}: ${fmt(n)} occurrence</title><rect x="${px}" y="${T}" width="${bw}" height="${ph}" fill="transparent"/>` +
+        (n ? `<rect class="bar" x="${px + bw * 0.08}" y="${T + ph - h}" width="${bw * 0.84}" height="${Math.max(h, 1)}" rx="${bw > 6 ? 2 : 0}" fill="${sel ? '#3b82f6' : '#cbd5e1'}"/>` : '') + '</g>';
+    }
+    for (let y = Math.ceil(v0 / step) * step; y <= v1; y += step)
+      g += `<text x="${X0 + (y - v0) * bw + bw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#64748b">${y}</text>`;
+    $('#yr').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Jumlah occurrence per tahun">${g}</svg>`;
+    let tot = 0, peak = null;
+    for (let y = a; y <= b; y++) { const n = byYear.get(y) || 0; tot += n; if (!peak || n > peak.n) peak = { y, n }; }
+    const share = (yrTotal ? tot / yrTotal * 100 : 0).toFixed(1).replace('.', ',');
+    const noYear = totalNow - yrTotal;
+    $('#yrnote').innerHTML = `<b>${a === b ? 'Tahun ' + a : 'Tahun ' + a + '–' + b}: ${fmt(tot)} occurrence</b> (${share}% dari seluruh occurrence yang punya tahun).` +
+      (a !== b && tot ? ` Puncak: ${peak.y} dengan ${fmt(peak.n)}.` : '') +
+      (noYear > 0 ? ` ${fmt(noYear)} occurrence tanpa tahun tidak dihitung.` : '');
+  };
+  yin0.onchange = yin1.onchange = () => { yrCustom = true; drawYear(); };
+  $('#yall').onclick = () => { yrCustom = false; yin0.value = minY; yin1.value = maxY; drawYear(); };
+  const refreshYear = () => {
+    byYear = new Map(); yrTotal = 0;
+    UK.forEach((_, k) => { const a = yMap.get(k); if (a) for (let i = 0; i < a.length; i += 2) { byYear.set(a[i], (byYear.get(a[i]) || 0) + a[i + 1]); yrTotal += a[i + 1]; } });
+    const ys = [...byYear.keys()]; minY = ys.length ? Math.min(...ys) : 0; maxY = ys.length ? Math.max(...ys) : 0;
+    [yin0, yin1].forEach(i => { i.min = minY; i.max = maxY; });
+    if (!yrCustom) { yin0.value = minY || ''; yin1.value = maxY || ''; }
+    drawYear();
+  };
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawYear, 150); });
+
+
+  const RH = 54, vs = $('#vs'), rowsEl = $('#rows');
+  let view = rows, sortK = 'n_occurrence', dir = -1;
+  const apply = () => {
+    const q = $('#q').value.trim().toLowerCase();
+    view = F.filter(d => !q || (d.iucn_name + ' ' + d.family).toLowerCase().includes(q));
+    view.sort((a, b) => {
+      const x = a[sortK], y = b[sortK];
+      return (typeof x === 'number' || x == null ? (x ?? -1) - (y ?? -1) : String(x).localeCompare(String(y))) * dir;
+    });
+    $('#sp').style.height = view.length * RH + 'px';
+    $('#count').textContent = fmt(view.length) + ' dari ' + fmt(F.length) + ' spesies sesuai filter';
+    vs.scrollTop = 0; draw();
+  };
+  const draw = () => {
+    const s = Math.max(0, Math.floor(vs.scrollTop / RH) - 3), e = Math.min(view.length, s + Math.ceil(vs.clientHeight / RH) + 6);
+    rowsEl.style.top = s * RH + 'px';
+    rowsEl.innerHTML = view.slice(s, e).map((d, i) => {
+      const ci = CINFO[d.category] || ['NE', '', '#9aa5a0', '#000'];
+      const tl = d.timeline || [];
+      const oldCat = tl.length > 1 ? tl[0].category : null;
+      const changed = oldCat && oldCat !== d.category;
+      let statusHtml;
+      if (changed) {
+        const oi = CINFO[oldCat] || ['NE', '', '#9aa5a0', '#000'];
+        statusHtml = `<span class="st-chg" title="Status berubah: ${esc(oldCat)} (${esc(tl[0].release)}) → ${esc(d.category)} (${esc(tl[tl.length - 1].release)})"><b class="badge old" style="background:${oi[2]};color:${oi[3]}">${esc(oldCat)}</b><span class="st-arr">→</span><b class="badge" style="background:${ci[2]};color:${ci[3]}">${esc(d.category)}</b></span>`;
+      } else {
+        statusHtml = `<b class="badge" style="background:${ci[2]};color:${ci[3]}">${esc(d.category)}</b>`;
+      }
+      return `<div class="cols row" data-i="${s + i}"><span class="sp" role="button" tabindex="0" title="Klik untuk melihat profil dan grafik ${esc(d.iucn_name)}"><em>${esc(d.iucn_name)}</em><small>${esc(d.family)} · ${esc(d.class)}</small></span>
+        ${statusHtml}
+        <span class="tgs">${toggleCell(d, 'occ')}</span><span class="tgs">${toggleCell(d, 'seq')}</span>
+        <span class="num">${d.last_year ?? '–'}</span><span class="num">${gbifLink(d)}</span></div>`;
+    }).join('');
+  };
+  window.refreshMapButtons = draw;
+  let t; $('#q').oninput = () => { clearTimeout(t); t = setTimeout(apply, 200); };
+  vs.onscroll = draw;
+  document.querySelectorAll('.th button').forEach(b => b.onclick = () => {
+    const k = b.dataset.k; dir = sortK === k ? -dir : (k === 'n_occurrence' || k === 'last_year' || k === 'n_seq' ? -1 : 1); sortK = k; apply();
+  });
+  const pick = el => {
+    const b = el.target.closest('.tgc');
+    if (!b || b.disabled) return;
+    const i = b.closest('.row').dataset.i, m = b.dataset.m;
+    selectSpecies(view[+i], m);
+    if (window.refreshMapButtons) window.refreshMapButtons();
+    const nb = rowsEl.querySelector(`.row[data-i="${i}"] .tgc[data-m="${m}"]`);
+    if (nb) nb.focus();   // fokus tetap pada kotak yang baru dicentang
+  };
+  rowsEl.onclick = e => {
+    if (!e.target.closest('.tgc') && !e.target.closest('a')) {
+      const row = e.target.closest('.row');
+      if (row && view[+row.dataset.i]) { openProfile(view[+row.dataset.i]); return; }
+    }
+    pick(e);
+  };
+  rowsEl.onkeydown = e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.sp')) {
+      e.preventDefault();
+      const row = e.target.closest('.row');
+      if (row && view[+row.dataset.i]) openProfile(view[+row.dataset.i]);
+    }
+  };
+  const refreshHeat = () => {
+    if (!map) return;
+    heat.clearLayers();
+    if (!gMap.size) return;
+    const agg = new Float64Array(cells.length);
+    UK.forEach((_, k) => { const a = gMap.get(k); if (a) for (let i = 0; i < a.length; i += 2) agg[a[i]] += a[i + 1]; });
+    let mx = 0; agg.forEach(v => { if (v > mx) mx = v; });
+    if (!mx) return;
+    const lm = Math.log10(mx + 1);
+    agg.forEach((n, i) => {
+      if (!n) return;
+      const t = Math.log10(n + 1) / lm, c = cells[i];
+      L.rectangle([[c[0] - 0.125, c[1] - 0.125], [c[0] + 0.125, c[1] + 0.125]],
+        { stroke: false, fillColor: 'hsl(' + Math.round(55 * (1 - t)) + ',95%,50%)', fillOpacity: 0.3 + 0.55 * t })
+        .bindTooltip(fmt(n) + ' occurrence').addTo(heat);
+    });
+  };
+
+  // ---- titik sequence + koordinat (ungu): hanya spesies yang lolos filter ----
+  const SEQ_MAX = 30000;   // batas titik agar peta tetap ringan
+  const seqPopup = d => {
+    const ci = CINFO[d.category];
+    return '<div class="pb"><b><em>' + esc(d.iucn_name) + '</em></b>' +
+      (ci ? '<span class="badge" style="background:' + ci[2] + ';color:' + ci[3] + '">' + esc(d.category) + '</span>' : '') +
+      '<span class="mu">' + esc(d.family) + '</span><div>Sequence dengan koordinat: <b>' + fmt(d.n_seq) + '</b> record</div>' +
+      '<div>' + gbifLink(d) + '</div></div>';
+  };
+  let curSeqSp = null;   // spesies yang sedang dipilih di tabel (untuk teks status)
+  const spText = d => d.n_seq
+    ? `Spesies terpilih ${d.iucn_name}: ${fmt(d.n_seq)} record sequence pada ${fmt((ptsBySeq.get(d.seq_idx) || []).length)} lokasi unik (titik ungu besar).`
+    : `${d.iucn_name} tidak punya sequence dengan koordinat.`;
+  const refreshSeq = () => {
+    if (!map || !seqLayer) return;
+    seqLayer.clearLayers();
+    const on = $('#seqchk').checked, sel = curSeqSp ? ' ' + spText(curSeqSp) : '';
+    if (!HAS_SEQ || !seqP) { $('#seqstat').textContent = 'Titik sequence belum tersedia: jalankan notebook 4_match_sequence_iucn.ipynb agar data/iucn_sequence.json dan iucn_sequence_points.json terbentuk.'; return; }
+    if (!on) {
+      $('#seqstat').textContent = curSeqSp ? spText(curSeqSp) : 'Centang kotak "Sequence" pada daftar spesies untuk melihat titik sequence spesies, atau centang "Semua titik sequence" untuk menampilkan titik semua spesies yang sesuai filter.';
+      return;
+    }
+    const inF = new Set(F);
+    let total = 0, shown = 0;
+    for (const [la, lo, i] of seqP) {
+      const d = rowBySeq.get(i);
+      if (!d || !inF.has(d)) continue;
+      total++;
+      if (shown >= SEQ_MAX) continue;
+      shown++;
+      L.circleMarker([la, lo], { radius: 5, color: '#fff', weight: 1.5, fillColor: '#7c3aed', fillOpacity: 0.9 })
+        .bindPopup(() => seqPopup(d), { maxWidth: 260, minWidth: 240 }).addTo(seqLayer);
+    }
+    $('#seqstat').textContent = `Semua titik sequence: ${fmt(shown)} lokasi unik ditampilkan` + (total > shown ? ` dari ${fmt(total)} (dibatasi ${fmt(SEQ_MAX)}; persempit filter untuk melihat semuanya)` : '') +
+      `. Dari ${fmt(seqD.species.length)} spesies pada file sequence, ${fmt(rowBySeq.size)} cocok dengan daftar IUCN di dashboard.` + sel;
+  };
+  // tampilkan titik sequence satu spesies (ungu besar); d = null untuk menghapus. Mengembalikan jumlah titik
+  window.showSeq = d => {
+    if (!map || !selSeq) return 0;
+    selSeq.clearLayers();
+    curSeqSp = d || null;
+    const list = d && d.seq_idx != null ? (ptsBySeq.get(d.seq_idx) || []) : [];
+    list.forEach(([la, lo]) => L.circleMarker([la, lo], { radius: 7, color: '#fff', weight: 2, fillColor: '#7c3aed', fillOpacity: 1 })
+      .bindPopup(() => seqPopup(d), { maxWidth: 260, minWidth: 240 }).addTo(selSeq));
+    refreshSeq();   // perbarui teks status
+    return list.length;
+  };
+  $('#seqchk').onchange = refreshSeq;
+  if (!HAS_SEQ) { $('#seqchk').disabled = true; $('#seqchk').checked = false; $('#seqsw').title = 'Data sequence belum ada'; }
+
+  const update = () => {
+    F = rows.filter(d => match(d));
+    refreshFilters(); refreshSummary(); drawCov(); drawSeqCov(); refreshYear(); refreshHeat(); refreshSeq(); apply();
+  };
+  const closeAll = () => document.querySelectorAll('.cb-pop').forEach(x => { x.hidden = true; });
+  $('#fgrid').onclick = e => {
+    const box = e.target.closest('.cb'); if (!box) return;
+    const k = box.dataset.k, pop = box.querySelector('.cb-pop');
+    if (e.target.closest('.cb-btn')) {
+      const open = pop.hidden; closeAll(); pop.hidden = !open;
+      if (open) {
+        const right = box.getBoundingClientRect().left + 270 > window.innerWidth;   // buka ke kiri jika mepet tepi layar
+        pop.style.left = right ? 'auto' : '0'; pop.style.right = right ? '0' : 'auto';
+        const q = pop.querySelector('.cb-q'); q.value = ''; cbDraw(k); q.focus();
+        const sel = pop.querySelector('.sel'); if (sel) sel.scrollIntoView({ block: 'nearest' });
+      }
+      return;
+    }
+    const li = e.target.closest('li[data-v]');
+    if (li) { S[k] = li.dataset.v; closeAll(); update(); }
+  };
+  $('#fgrid').oninput = e => { const box = e.target.closest('.cb'); if (box && e.target.matches('.cb-q')) cbDraw(box.dataset.k); };
+  $('#fgrid').onkeydown = e => {
+    if (e.key !== 'Enter' || !e.target.matches('.cb-q')) return;
+    const li = e.target.closest('.cb').querySelector('li[data-v]'); if (li) { e.preventDefault(); li.click(); }
+  };
+  document.addEventListener('click', e => { if (!e.target.closest('.cb')) closeAll(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+  $('#f-cat').onclick = e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    S.cats.has(b.dataset.c) ? S.cats.delete(b.dataset.c) : S.cats.add(b.dataset.c); update();
+  };
+  $('#freset').onclick = () => { Object.assign(S, { kingdom: '', class: '', order: '', family: '', trend: '', status: '', seq: '' }); S.cats.clear(); update(); };
+  window.HASGRID = gMap.size > 0;
+  initMap();
+  update();
+}
+
+/* ===== Peta interaktif: titik dan foto dari GBIF API ===== */
+const API = 'https://api.gbif.org/v1/occurrence/search';
+const COL = '7ddf754f-d193-4cc9-b351-99906754a03b';  // taksonomi COL XR (kunci spesies alfanumerik)
+let map, pts, heat, seqLayer, selSeq, cur, MSTAT0, reqId = 0;
+let mapSpecies = null, mapOccurrenceVisible = false, mapSequenceVisible = false;
+
+// ===== Titik occurrence lokal: data/pts/<speciesKey>.json (dibuat export_points.py) =====
+// Koordinat dimuat dari file lokal; foto dan detail diambil dari GBIF API hanya saat sebuah titik diklik.
+const ptsCache = new Map(), recCache = new Map();
+async function localPts(key) {
+  if (ptsCache.has(key)) return ptsCache.get(key);
+  try {
+    const r = await fetch('data/pts/' + encodeURIComponent(key) + '.json');
+    if (!r.ok) throw 0;
+    const j = await r.json();
+    if (ptsCache.size >= 20) ptsCache.delete(ptsCache.keys().next().value);
+    ptsCache.set(key, j);
+    return j;
+  } catch (e) { return null; }   // file belum ada: dashboard memakai GBIF API sebagai cadangan
+}
+function toggleCell(d, mode) {   // kotak centang + jumlah. Tercentang = titik spesies ini sedang tampil di peta
+  const n = mode === 'occ' ? d.n_occurrence : d.n_seq, has = n > 0;
+  const checked = has && d === mapSpecies && (mode === 'occ' ? mapOccurrenceVisible : mapSequenceVisible);
+  const what = mode === 'occ' ? 'titik occurrence' : 'titik sequence';
+  const tip = !has ? 'Tidak ada data ' + what : (checked ? 'Sembunyikan ' : 'Tampilkan ') + what + ' di peta';
+  return '<label class="tg' + (mode === 'seq' ? ' q' : '') + (checked ? ' on' : '') + (has ? '' : ' off') + '" title="' + tip + '">' +
+    '<input type="checkbox" class="tgc" data-m="' + mode + '"' + (checked ? ' checked' : '') + (has ? '' : ' disabled') + ' aria-label="' + tip + '">' +
+    '<b>' + (has ? fmt(n) : '–') + '</b></label>';
+}
+function drawLocal(d, j) {
+  const col = (CINFO[d.category] || [0, 0, '#9aa5a0'])[2], n = j.id.length, ctx = { d, total: n, photos: 0 };
+  cur = ctx;
+  for (let i = 0; i < n; i++) {
+    const ph = j.p && j.p[i];
+    if (ph) ctx.photos++;
+    L.circleMarker([j.la[i] / 1e5, j.lo[i] / 1e5], { rid: j.id[i], ctx, radius: ph ? 8 : 5,
+      color: ph ? '#14231f' : 'rgba(0,0,0,.45)', weight: ph ? 2.5 : 1, fillColor: col, fillOpacity: 0.85 }).addTo(pts);
+  }
+  fitAll();
+  mapStatus(fmt(n) + ' titik occurrence (data lokal)' + (ctx.photos ? '; ' + fmt(ctx.photos) + ' punya foto (titik bergaris tebal)' : '') +
+    '. Klik titik untuk memuat foto dan detailnya dari GBIF.');
+}
+async function onPtClick(e) {   // satu penangan untuk semua titik: popup dibuat saat titik diklik
+  const m = e.layer, rid = m && m.options && m.options.rid;
+  if (!rid) return;
+  if (!m.getPopup()) m.bindPopup('<div class="pb">Memuat foto dan detail dari GBIF…</div>', { maxWidth: 260, minWidth: 240 });
+  m.openPopup();
+  if (m._loaded) return;
+  try {
+    let r = recCache.get(rid);
+    if (!r) {
+      const res = await fetch('https://api.gbif.org/v1/occurrence/' + rid);
+      if (!res.ok) throw new Error('GBIF ' + res.status);
+      r = await res.json(); recCache.set(rid, r);
+    }
+    const keep = cur; cur = m.options.ctx;   // popup() membaca spesies dari variabel cur
+    try { m.setPopupContent(popup(r)); } finally { cur = keep; }
+    m._loaded = true;
+  } catch (err) {
+    m.setPopupContent('<div class="pb">Detail tidak dapat dimuat (' + esc(err.message) + '). <a href="https://www.gbif.org/occurrence/' + rid + '" target="_blank" rel="noopener">Buka di GBIF</a></div>');
+  }
+}
+// occurrence dan sequence dapat diaktifkan/dimatikan secara terpisah untuk spesies terpilih.
+async function selectSpecies(d, mode) {
+  if (!map || !d) return;
+  if (mode !== 'occ' && mode !== 'seq') return;
+  if (mapSpecies !== d) {
+    mapSpecies = d;
+    mapOccurrenceVisible = false;
+    mapSequenceVisible = false;
+  }
+  if (mode === 'occ') mapOccurrenceVisible = !mapOccurrenceVisible;
+  else mapSequenceVisible = !mapSequenceVisible;
+
+  const id = ++reqId;
+  pts.clearLayers();
+  cur = null;
+  if (window.showSeq) window.showSeq(mapSequenceVisible ? d : null);
+  setSequenceOnlyLayers(mapSequenceVisible && !mapOccurrenceVisible);
+  $('#mtitle').innerHTML = '<em>' + esc(d.iucn_name) + '</em>';
+  $('#more').hidden = true; $('#reset').hidden = false;
+  $('#mapcard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  if (!mapOccurrenceVisible) {
+    mapStatus(mapSequenceVisible
+      ? 'Menampilkan titik sequence spesies ini. Klik titik untuk melihat detailnya.'
+      : 'Titik occurrence dan sequence spesies ini disembunyikan.');
+    fitAll();
+    return;
+  }
+  if (!d.gbif_speciesKey) {
+    mapStatus('Spesies ini tidak memiliki occurrence GBIF; titik sequence dapat ditampilkan dengan kotak Sequence.');
+    fitAll();
+    return;
+  }
+
+  mapStatus('Memuat titik occurrence…');
+  const j = await localPts(d.gbif_speciesKey);
+  if (id !== reqId) return;
+  if (j) { drawLocal(d, j); return; }
+  await selectSpeciesApi(d, false);   // cadangan: file lokal belum ada, ambil titik dari GBIF API
+}
+const mapStatus = t => {
+  const status = $('#mstat');
+  status.textContent = t;
+  status.dataset.loading = t.startsWith('Memuat') ? 'true' : 'false';
+  status.setAttribute('aria-busy', t.startsWith('Memuat') ? 'true' : 'false');
+};
+const photoOf = r => (r.media || []).find(m => m.type === 'StillImage' && /^https?:\/\//.test(m.identifier || ''));
+const lic = s => { const x = /creativecommons\.org\/(?:licenses|publicdomain)\/([^/]+)\/?([^/]*)/.exec(s || ''); return x ? ('CC ' + x[1].toUpperCase() + ' ' + x[2]).trim() : (s || ''); };
+
+function initMap() {
+  if (typeof L === 'undefined') { $('#map').innerHTML = '<div class="err">Leaflet gagal dimuat. Periksa koneksi internet Anda.</div>'; return; }
+  map = L.map('map', { preferCanvas: true }).setView([-2.5, 118], 5);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap | Data: GBIF' }).addTo(map);
+  MSTAT0 = $('#mstat').textContent;
+  heat = L.featureGroup().addTo(map);
+  seqLayer = L.featureGroup().addTo(map);   // titik sequence di atas heatmap, di bawah titik occurrence spesies terpilih
+  pts = L.featureGroup().addTo(map);
+  pts.on('click', onPtClick);
+  selSeq = L.featureGroup().addTo(map);     // titik sequence spesies terpilih, paling atas
+  $('#more').onclick = loadMore;
+  $('#reset').onclick = resetMap;
+  const hc = $('#heatchk');
+  if (!window.HASGRID) { hc.disabled = true; mapStatus('Heatmap belum tersedia: jalankan export_dashboard_data.py agar data/dash_grid.json terbentuk.'); }
+  hc.onchange = () => {
+    if (hc.checked) { heat.addTo(map); heat.bringToBack(); } else map.removeLayer(heat);
+    $('#rampLeg').style.display = hc.checked ? '' : 'none';
+  };
+}
+
+function resetMap() {
+  reqId++; cur = null; pts.clearLayers();
+  mapSpecies = null;
+  mapOccurrenceVisible = false;
+  mapSequenceVisible = false;
+  setSequenceOnlyLayers(false);
+  if (window.showSeq) window.showSeq(null);   // hapus titik sequence spesies terpilih
+  if (window.refreshMapButtons) window.refreshMapButtons();
+  $('#mtitle').textContent = 'Peta occurrence';
+  $('#more').hidden = true; $('#reset').hidden = true;
+  mapStatus(MSTAT0);
+  map.setView([-2.5, 118], 5);
+}
+
+async function gq(filter, extra, offset) {
+  const p = new URLSearchParams({ ...filter, country: 'ID', hasCoordinate: 'true', hasGeospatialIssue: 'false',
+    limit: '300', offset: String(offset), ...extra });
+  const r = await fetch(API + '?' + p);
+  if (!r.ok) throw new Error('GBIF ' + r.status);
+  return r.json();
+}
+
+// pas ke semua titik yang sedang tampil (occurrence spesies terpilih + sequence spesies terpilih)
+function fitAll() {
+  let b = null;
+  [pts, selSeq].forEach(g => {
+    const gb = g.getBounds();
+    if (gb && gb.isValid()) b = b ? b.extend(gb) : L.latLngBounds(gb.getSouthWest(), gb.getNorthEast());
+  });
+  if (b) map.fitBounds(b.pad(0.2), { maxZoom: 9 });
+}
+
+function setSequenceOnlyLayers(sequenceOnly) {
+  if (!map) return;
+  if (sequenceOnly) {
+    map.removeLayer(heat);
+    map.removeLayer(seqLayer);
+    return;
+  }
+  if ($('#heatchk').checked) heat.addTo(map);
+  else map.removeLayer(heat);
+  if ($('#seqchk').checked) seqLayer.addTo(map);
+  else map.removeLayer(seqLayer);
+}
+
+// seqOnly = true: hanya titik sequence spesies itu (tanpa memuat occurrence dari GBIF)
+async function selectSpeciesApi(d, seqOnly) {
+  if (!map || !d) return;
+  const id = ++reqId;
+  pts.clearLayers();
+  setSequenceOnlyLayers(seqOnly || (mapSequenceVisible && !mapOccurrenceVisible));
+  const nSeq = window.showSeq ? window.showSeq(mapSequenceVisible ? d : null) : 0;
+  if (!d.gbif_speciesKey && !nSeq) { mapStatus('Spesies ini tidak punya occurrence di GBIF maupun sequence dengan koordinat, jadi tidak ada titik untuk ditampilkan.'); return; }
+  $('#mtitle').innerHTML = '<em>' + esc(d.iucn_name) + '</em>';
+  $('#more').hidden = true; $('#reset').hidden = false;
+  $('#mapcard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (seqOnly || !d.gbif_speciesKey) {
+    cur = null;
+    mapStatus(nSeq
+      ? 'Menampilkan titik sequence spesies ini. Klik titik untuk melihat detailnya' + (d.gbif_speciesKey ? '; centang kotak "Occurrence" untuk menampilkan occurrence-nya juga.' : ' (spesies ini tidak punya occurrence di GBIF).')
+      : 'Spesies ini tidak punya sequence dengan koordinat.');
+    fitAll();
+    return;
+  }
+  mapStatus('Memuat titik occurrence dari GBIF…');
+  try {
+    let filter = { taxonKey: d.gbif_speciesKey, checklistKey: COL };
+    let [a, b] = await Promise.all([gq(filter, {}, 0), gq(filter, { mediaType: 'StillImage' }, 0)]);
+    if (!a.count && d.gbif_species) {   // cadangan: cari lewat nama ilmiah
+      filter = { scientificName: d.gbif_species, checklistKey: COL };
+      [a, b] = await Promise.all([gq(filter, {}, 0), gq(filter, { mediaType: 'StillImage' }, 0)]);
+    }
+    if (id !== reqId) return;
+    const fb = b.results.find(photoOf);
+    cur = { d, filter, offset: 300, total: a.count, photos: b.count, end: a.endOfRecords, seen: new Set(),
+            fallback: fb ? photoOf(fb) : null };
+    addPoints(a.results); addPoints(b.results);
+    fitAll();
+    summary();
+  } catch (e) { if (id === reqId) mapStatus('Gagal memuat dari GBIF: ' + e.message); }
+}
+
+function addPoints(list) {
+  const col = (CINFO[cur.d.category] || [0, 0, '#9aa5a0'])[2];
+  list.forEach(r => {
+    if (cur.seen.has(r.key) || r.decimalLatitude == null || r.decimalLongitude == null) return;
+    cur.seen.add(r.key);
+    const has = !!photoOf(r);
+    L.circleMarker([r.decimalLatitude, r.decimalLongitude], {
+      radius: has ? 8 : 5, color: has ? '#14231f' : 'rgba(0,0,0,.45)', weight: has ? 2.5 : 1, fillColor: col, fillOpacity: 0.85
+    }).bindPopup(() => popup(r), { maxWidth: 260, minWidth: 240 }).addTo(pts);
+  });
+}
+
+function summary() {
+  mapStatus(fmt(cur.seen.size) + ' titik ditampilkan dari ' + fmt(cur.total) + ' occurrence berkoordinat di GBIF; ' +
+    fmt(cur.photos) + ' punya foto (titik bergaris tebal). Klik titik untuk melihat detailnya.');
+  $('#more').hidden = cur.end || cur.offset >= Math.min(cur.total, 100000);
+}
+
+async function loadMore() {
+  const c = cur, btn = $('#more');
+  btn.disabled = true;
+  btn.classList.add('is-loading');
+  mapStatus('Memuat 300 titik tambahan dari GBIF…');
+  try {
+    const a = await gq(c.filter, {}, c.offset);
+    if (c !== cur) return;
+    c.offset += 300; c.end = a.endOfRecords;
+    addPoints(a.results); summary();
+  } catch (e) { mapStatus('Gagal memuat dari GBIF: ' + e.message); }
+  finally { btn.disabled = false; btn.classList.remove('is-loading'); }
+}
+
+function popup(r) {
+  const own = photoOf(r), m = own || cur.fallback;
+  const name = esc(r.species || r.scientificName || cur.d.iucn_name);
+  const img = m
+    ? '<img src="' + esc(m.identifier.replace(/^http:\/\//, 'https://')) + '" alt="Foto ' + name + '" loading="lazy" referrerpolicy="no-referrer" ' +
+      'onerror="this.outerHTML=\'<div class=nophoto>Foto tidak dapat dimuat</div>\'">'
+    : '<div class="nophoto">Tidak ada foto untuk spesies ini di GBIF</div>';
+  const cap = m ? '<small>' + (own ? '' : 'Foto dari occurrence lain. ') +
+    esc([m.creator || m.rightsHolder, lic(m.license)].filter(Boolean).join(', ')) + '</small>' : '';
+  const ci = CINFO[cur.d.category];
+  const place = [r.locality, r.stateProvince].filter(Boolean).join(', ');
+  const when = r.eventDate ? String(r.eventDate).slice(0, 10) : (r.year || '');
+  const info = [when, r.recordedBy, (r.basisOfRecord || '').replace(/_/g, ' ').toLowerCase()].filter(Boolean).join(', ');
+  return '<div class="pc">' + img + '<div class="pb"><b><em>' + name + '</em></b>' +
+    (ci ? '<span class="badge" style="background:' + ci[2] + ';color:' + ci[3] + '">' + esc(cur.d.category) + '</span>' : '') +
+    (place ? '<div>' + esc(place) + '</div>' : '') + (info ? '<span class="mu">' + esc(info) + '</span>' : '') + cap +
+    '<div><a href="https://www.gbif.org/occurrence/' + esc(r.key) + '" target="_blank" rel="noopener">Buka di GBIF</a></div></div></div>';
+}
+</script>
+</body>
+</html>
